@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<!-- saved from url=(0062)file:///Users/alex/Desktop/Social%20App%20Prototype/index.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>outthere. — v0.3</title>
+<style>
+:root {
+  --bg: #111311;
+  --surface: #1c1f1c;
+  --border: #303530;
+  --accent: #bdfc77;
+  --text: #f4f5f2;
+  --muted: #939b93;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+}
+button, input, textarea, select { font: inherit; }
+button { cursor: pointer; }
+.app {
+  max-width: 540px;
+  min-height: 100vh;
+  margin: auto;
+  padding-bottom: 100px;
+}
+header {
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  padding: 20px;
+  z-index: 10;
+  border-bottom: 1px solid var(--border);
+}
+.logo {
+  font-size: 32px;
+  font-weight: 900;
+  letter-spacing: -2px;
+}
+.logo span { color: var(--accent); }
+.location {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 5px;
+}
+main { padding: 20px; }
+h1 {
+  font-size: 30px;
+  letter-spacing: -1px;
+  margin: 0 0 8px;
+}
+.subtitle {
+  color: var(--muted);
+  line-height: 1.5;
+  margin-bottom: 24px;
+}
+.filters {
+  display: flex;
+  overflow-x: auto;
+  gap: 8px;
+  padding: 12px 0;
+}
+.chip {
+  white-space: nowrap;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 9px 15px;
+  border-radius: 30px;
+}
+.chip.active {
+  background: var(--accent);
+  color: #111;
+  border-color: var(--accent);
+}
+.composer, .post, .panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 16px;
+  margin-bottom: 14px;
+}
+textarea, input, select {
+  width: 100%;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+.primary {
+  background: var(--accent);
+  color: #111;
+  border: 0;
+  border-radius: 10px;
+  padding: 11px 16px;
+  font-weight: 700;
+}
+.composer-bottom, .post-header, .actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.composer-bottom { justify-content: space-between; }
+.composer-bottom input {
+  width: auto;
+  margin: 0;
+}
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #343b32;
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+}
+.meta {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.post p { line-height: 1.55; }
+.actions button {
+  background: transparent;
+  color: var(--muted);
+  border: 0;
+  padding: 8px 0;
+}
+.actions button.liked { color: var(--accent); }
+nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 540px;
+  background: #181b18;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-around;
+  padding: 14px 0 24px;
+}
+nav button {
+  background: transparent;
+  border: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+nav button span {
+  display: block;
+  font-size: 23px;
+  margin-bottom: 5px;
+}
+nav button.active { color: var(--accent); }
+.screen { display: none; }
+.screen.active { display: block; }
+.notice {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+body{background:#101110}.app{max-width:620px}header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px}.logo{font-size:30px}main{padding:16px}.post{border-radius:16px;padding:18px}.post-header{gap:10px}.actions{justify-content:space-between;border-top:1px solid var(--border);padding-top:8px}.composer{display:none}.composer.open{display:block}.feedtop{display:flex;justify-content:space-between;align-items:center}.feedtop h1{font-size:25px}.small{background:transparent;color:var(--text);border:1px solid var(--border);border-radius:10px;padding:9px}.mapdemo{position:relative;height:270px;background:repeating-linear-gradient(35deg,transparent 0 39px,#343a35 40px 44px,transparent 45px 80px),repeating-linear-gradient(125deg,#242b26 0 50px,#39443b 51px 55px,#242b26 56px 100px);border-radius:18px;overflow:hidden;margin-bottom:12px}.river{position:absolute;top:43%;width:120%;height:45px;background:#365d68;transform:rotate(-12deg)}.pin{position:absolute;background:var(--accent);color:#111;border:0;border-radius:20px;padding:8px;font-weight:bold}.event{border-left:3px solid var(--accent)}nav{max-width:620px;z-index:12}nav button.create span{background:var(--accent);color:#111;border-radius:12px;padding:2px 12px}.tag{color:var(--accent);font-size:12px}.privacyrow{display:flex;justify-content:space-between;align-items:center;gap:12px}.privacyrow input{width:auto}.reply{display:flex;gap:8px}.reply input{margin:0}.reply button{white-space:nowrap} 
+
+.quick{width:100%;text-align:left;margin:8px 0 12px;padding:14px}.post{border-radius:12px}.plan-title{font-size:19px;margin:8px 0}.plan-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}dialog{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:18px;width:min(90%,420px)}dialog::backdrop{background:#000a}.post img{width:100%;border-radius:10px;margin-top:8px}.reply{display:flex;gap:8px}.reply input{margin:0}.actions{flex-wrap:wrap}
+
+#feed .filters{justify-content:space-around;border-bottom:1px solid var(--border);margin-top:12px}#feed .chip{background:none;border:0;border-radius:0;color:var(--muted);flex:1}#feed .chip.active{color:var(--accent);border-bottom:2px solid var(--accent)}.yak{display:flex;gap:14px;padding:16px 4px;border-bottom:1px solid var(--border)}.yakbody{flex:1;min-width:0}.yakmeta{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}.yak p{font-size:16px;line-height:1.45;margin:8px 0 12px;overflow-wrap:anywhere}.yak button{background:none;border:0;color:var(--muted)}.yakmeta button{font-size:22px}.votes{display:flex;flex-direction:column;align-items:center;min-width:38px;color:var(--accent)}.votes button{font-size:30px;line-height:1;padding:5px}.votes button.chosen{color:var(--accent)}.yak img{max-width:100%;border-radius:10px}.replylink{padding:4px 0;font-size:13px}.threadreply{border-left:2px solid var(--border);padding-left:12px}.yak .reply{margin-top:12px}.yak .reply button{border:1px solid var(--border)}
+.eventactions{display:flex;gap:6px;flex-wrap:wrap}.eventcomment{border-left:1px solid var(--border);padding:10px 0 10px 10px;margin:8px 0}.eventcomment p{overflow-wrap:anywhere;margin:8px 0}.eventdiscussion{margin-top:14px}.eventactions .chosen{color:var(--accent)}
+.profilehero{text-align:center}.profileavatar{width:88px;height:88px;border-radius:50%;background:#343b32;color:var(--accent);display:grid;place-items:center;margin:0 auto 12px;font-size:36px;overflow:hidden}.profileavatar img{width:100%;height:100%;object-fit:cover}.profilemenu button{display:flex;justify-content:space-between;width:100%;padding:15px 4px;border:0;border-bottom:1px solid var(--border);background:transparent;color:var(--text);text-align:left}.profilemenu button:last-child{border:0}#editInterests label{display:inline-block;margin:5px 12px 8px 0}#editInterests input{width:auto}#profileInterests .chip{display:inline-block;margin:3px}.ownavatar{width:22px;height:22px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:5px}</style>
+</head>
+<body>
+
+<div class="app">
+<header>
+  <div class="logo">outthere<span>.</span></div>
+  <div class="location">● Cork, Ireland · Demo v0.3</div>
+</header>
+
+<main>
+
+<section id="feed" class="screen active">
+  <div class="feedtop"><h1>Bulletin board</h1><button class="small" onclick="navigate('privacy')">⚙ Settings</button></div><p class="subtitle">Cork City · Local conversation</p>
+  <button class="small quick" onclick="openComposer('post')">What’s on your mind?　＋</button><div class="composer" id="composer">
+    <textarea id="postText" placeholder="Share a thought, joke, question or local news"></textarea>
+    <label class="notice">Optional photo <input type="file" id="photo" accept="image/*"></label>
+    <div class="composer-bottom">
+      <label>
+        <input type="checkbox" id="anonymous" checked>
+        Anonymous
+      </label>
+      <button class="primary" onclick="createPost()">Post</button>
+    </div>
+  </div>
+
+  <div class="filters" id="filters"></div><div id="posts"></div></section>
+
+<section id="plans" class="screen"><h1>Anyone up for…?</h1><p class="subtitle">Find company, without the commitment.</p><button class="primary" onclick="openComposer('plan')">＋ Open invitation</button><div id="planComposer" class="panel" hidden><input id="planTitle" placeholder="What do you fancy doing?"><select id="planCategory"><option>Music</option><option>Coffee</option><option>Cars</option><option>Gaming</option><option>Outdoors</option><option>Markets</option><option>Local</option></select><textarea id="planText" placeholder="Tell people a little more (optional)"></textarea><button class="primary" onclick="createPlan()">Share invitation</button><button class="small" onclick="document.getElementById('planComposer').hidden=true">Cancel</button></div><div class="filters" id="planFilters"></div><div id="planList"></div><p class="notice">Fictional invitations. Interest is not an RSVP. Meet in public and never share private addresses.</p></section>
+<section id="map" class="screen">
+  <h1>Explore nearby.</h1>
+  <p class="subtitle">Discover places and local activity.</p>
+<div class="mapdemo"><div class="river"></div><button class="pin" style="left:12%;top:22%" onclick="venue('Cyprus Avenue')">♫ Music</button><button class="pin" style="left:45%;top:58%" onclick="venue('Marina Market')">☕ Market</button><button class="pin" style="right:5%;top:25%" onclick="venue('Blackrock')">↗ Outdoors</button></div><p class="notice">Illustrative map, not geographically accurate.</p><div id="venueDetail" class="panel">Select a venue pin to explore.</div>  <div class="panel">
+    <h3>Marina Market</h3>
+    <p>Food, coffee and exploring.</p>
+    <div class="meta">Example activity: 8 people</div>
+  </div>
+  <div class="panel">
+    <h3>Cyprus Avenue</h3>
+    <p>Live music and events.</p>
+    <div class="meta">Example activity: 12 people</div>
+  </div>
+  <div class="panel">
+    <h3>Blackrock</h3>
+    <p>Walking, cycling and coffee.</p>
+    <div class="meta">Example activity: not displayed (small group)</div>
+  </div>
+  <p class="notice">
+    Simulated venue listings. No live locations
+    or individual GPS tracking.
+  </p>
+</section>
+
+<section id="discover" class="screen">
+  <h1>Explore Cork.</h1><button class="small" onclick="navigate('map')">⌖ Open venue map</button>
+  <p class="subtitle">Explore your interests.</p>
+<input id="eventSearch" placeholder="Search events, genres or interests" oninput="events()"><div id="eventList"></div>  <div id="categories">
+    <div class="panel">
+      <h3>Local</h3>
+      <button class="primary" onclick="
+        setFilter('Local');
+        navigate('feed', document.querySelector('nav button'));
+      ">Explore Local</button>
+    </div>
+  
+    <div class="panel">
+      <h3>Music</h3>
+      <button class="primary" onclick="
+        setFilter('Music');
+        navigate('feed', document.querySelector('nav button'));
+      ">Explore Music</button>
+    </div>
+  
+    <div class="panel">
+      <h3>Cars</h3>
+      <button class="primary" onclick="
+        setFilter('Cars');
+        navigate('feed', document.querySelector('nav button'));
+      ">Explore Cars</button>
+    </div>
+  
+    <div class="panel">
+      <h3>Gaming</h3>
+      <button class="primary" onclick="
+        setFilter('Gaming');
+        navigate('feed', document.querySelector('nav button'));
+      ">Explore Gaming</button>
+    </div>
+  
+    <div class="panel">
+      <h3>Markets</h3>
+      <button class="primary" onclick="
+        setFilter('Markets');
+        navigate('feed', document.querySelector('nav button'));
+      ">Explore Markets</button>
+    </div>
+  
+    <div class="panel">
+      <h3>Outdoors</h3>
+      <button class="primary" onclick="
+        setFilter('Outdoors');
+        navigate('feed', document.querySelector('nav button'));
+      ">Explore Outdoors</button>
+    </div>
+  
+    <div class="panel">
+      <h3>Coffee</h3>
+      <button class="primary" onclick="
+        setFilter('Coffee');
+        navigate('feed', document.querySelector('nav button'));
+      ">Explore Coffee</button>
+    </div>
+  </div>
+</section>
+
+<section id="profile" class="screen">
+<h1>My profile</h1><p class="subtitle">Your space, your rules.</p>
+<div class="panel profilehero"><div id="profileAvatar" class="profileavatar">?</div><h2 id="profileName"></h2><p id="profileHandle" class="meta"></p><p id="profileBio"></p><button class="primary" onclick="editProfile()">Edit profile</button></div>
+<div class="panel"><h3>My interests</h3><div id="profileInterests"></div></div>
+<div class="panel profilemenu" id="profileMenu"></div>
+<p class="notice">Private account dashboard · local demonstration only.</p>
+</section>
+<section id="profileDetail" class="screen"><button class="small" onclick="goProfile()">← Profile</button><h1 id="detailTitle"></h1><div id="detailBody"></div></section>
+<dialog id="profileEditor"><form onsubmit="saveProfile(event)"><h2>Edit profile</h2><label>Display name<input id="editName" maxlength="40" required></label><label>Username<input id="editHandle" maxlength="24" pattern="[A-Za-z0-9_.]+" required></label><label>Bio<textarea id="editBio" maxlength="200"></textarea></label><label>Optional profile picture<input id="editPhoto" type="file" accept="image/png,image/jpeg,image/webp,image/gif"></label><button type="button" class="small" onclick="removePicture()">Remove picture</button><h3>Interests</h3><div id="editInterests"></div><button class="primary">Save changes</button> <button type="button" class="small" onclick="this.closest('dialog').close()">Cancel</button></form></dialog>
+<section id="friends" class="screen"><button class="small" onclick="goProfile()">← Profile</button>
+  <h1>Your circle.</h1>
+  <p class="subtitle">Good company, without the pressure.</p>
+  <div class="panel">
+    <h3>Jamie</h3>
+    <p>Cars · Music · Photography</p>
+    <div class="meta">Open to socialising</div>
+  </div>
+  <div class="panel">
+    <h3>Sarah</h3>
+    <p>Markets · Coffee · Outdoors</p>
+    <div class="meta">No shared activity</div>
+  </div>
+  <div class="panel">
+    <h3>Adam</h3>
+    <p>Gaming · Music</p>
+    <div class="meta">Playing online</div>
+  </div>
+</section>
+
+<section id="privacy" class="screen"><button class="small" onclick="goProfile()">← Profile</button>
+  <h1>Your space.</h1>
+  <p class="subtitle">Your privacy. Your rules.</p>
+  <div class="panel">
+    <h3>Location privacy</h3>
+    <p>Exact personal locations are never publicly displayed.</p>
+  </div>
+  <div class="panel">
+    <h3>Messaging</h3>
+    <p>Private messages from strangers are disabled by default.</p>
+  </div>
+  <div class="panel">
+    <h3>Community safety</h3>
+    <p>No harassment, stalking, unwanted sexual messages
+    or repeated unwanted contact.</p>
+  </div>
+<div class="panel"><h3>Privacy preferences (demo)</h3><label class="privacyrow">Allow friend requests <input type="checkbox" checked onchange="pref(this,'requests')"></label><label class="privacyrow">Share activity with friends <input type="checkbox" onchange="pref(this,'activity')"></label><h3>Blocked accounts</h3><div id="blockedList"></div></div>  <p class="notice">
+    These are proposed safety policies.
+    This local prototype has no real accounts or backend.
+  </p>
+</section>
+
+<dialog id="createChoice"><h2>Create something</h2><button class="primary quick" onclick="openComposer('post')">Local post · thoughts, humour, photos</button><button class="small quick" onclick="openComposer('plan')">Open invitation · find company</button><button class="small quick" onclick="this.closest('dialog').close()">Cancel</button></dialog></main>
+
+<nav>
+  <button class="active" onclick="navigate('feed', this)">
+    <span>⌂</span>Feed
+  </button>
+  <button onclick="navigate('plans', this)" class="">
+    <span>♧</span>Plans
+  </button>
+  <button class="create" onclick="openComposer()"><span>+</span>Create</button>
+  <button onclick="navigate('discover', this)" class="">
+    <span>◇</span>Explore
+  </button>
+  <button onclick="goProfile()" class="">
+    <span>◎</span>Profile
+  </button>
+
+</nav>
+</div>
+
+<script>
+const categories = [
+  "All", "Local", "Music", "Cars", "Gaming",
+  "Markets", "Outdoors", "Coffee"
+];
+
+const initialPosts = [{"id": 101, "name": "Anonymous", "category": "Local", "text": "Whoever designed the Dunkettle Interchange must have been playing Cities Skylines with unlimited money.", "likes": 84}, {"id": 102, "name": "Sarah", "category": "Local", "text": "What’s a Cork business you would defend with your life?", "likes": 36}, {"id": 103, "name": "Jamie", "category": "Cars", "text": "Saw a spotless old Escort today. Made my entire morning.", "likes": 22}, {"id": 104, "name": "Anonymous", "category": "Local", "text": "Cork weather forecast: all four seasons before lunch.", "likes": 51}, {"id": 105, "name": "Sean", "category": "Music", "text": "What album do you wish you could hear again for the first time?", "likes": 19}, {"id": 106, "name": "Emma", "category": "Coffee", "text": "Where does the best flat white in Cork? Controversial answers welcome.", "likes": 12}];
+
+let posts = JSON.parse(
+  localStorage.getItem("outthere-v04-posts") || "null"
+) || initialPosts;
+
+let filter = "New";
+let blocked=JSON.parse(localStorage.getItem('outthere-blocked')||'[]');
+function openComposer(type){if(!type){document.getElementById('createChoice').showModal();return;} document.getElementById('createChoice').close(); if(type==='plan'){navigate('plans',document.querySelectorAll('nav button')[1]);document.getElementById('planComposer').hidden=false;document.getElementById('planTitle').focus();}else{navigate('feed',document.querySelector('nav button'));document.getElementById('composer').classList.add('open');document.getElementById('postText').focus();}}
+function venue(name){document.getElementById('venueDetail').textContent=name+' · Explore public venue information. No individual locations shared.'}
+function pref(el,key){localStorage.setItem('outthere-pref-'+key,JSON.stringify(el.checked))}
+function blockPost(id){const p=posts.find(x=>x.id===id);if(!p)return;const key=p.name==='Anonymous'?'anonymous-'+id:p.name;if(confirm('Block this demo account?')){blocked.push(key);localStorage.setItem('outthere-blocked',JSON.stringify(blocked));render();showBlocked();renderPlans();events()}}
+function showBlocked(){document.getElementById('blockedList').innerHTML=blocked.map((n,i)=>`<p>${escapeHTML(n)} <button class="small" onclick="unblock(${i})">Unblock</button></p>`).join('')||'No blocked accounts'}
+function unblock(i){blocked.splice(i,1);localStorage.setItem('outthere-blocked',JSON.stringify(blocked));render();showBlocked();renderPlans();events()}
+function reportPost(id){if(confirm('Report this post for review? This is a local demonstration only.')){let r=JSON.parse(localStorage.getItem('outthere-reports')||'[]');r.push(id);localStorage.setItem('outthere-reports',JSON.stringify(r));alert('Demo report saved locally. No moderator notified.')}}
+const listings=[['Underground electronic night','Techno · House · Drum & bass','Music'],['Heavy music meetup','Metal · Doom · Death metal','Music'],['Weekend food market','Food · Coffee · Markets','Markets'],['Cars and coffee','Cars · Photography','Cars'],['Online gaming hangout','GTA · Minecraft · Gaming','Gaming']];
+const eventState=JSON.parse(localStorage.getItem('outthere-v05-events')||'{}');
+const eventOpen=new Set();let savedOnly=false;
+function eventData(i){return eventState[i]??=( {saved:false,interested:false,comments:i===0?[{id:'a',name:'Anonymous',text:'Anyone been to one of these before?',score:4,parent:null},{id:'b',name:'Jamie',text:'Great atmosphere at the last one!',score:2,parent:'a'}]:[]});}
+function eventSave(){localStorage.setItem('outthere-v05-events',JSON.stringify(eventState));events()}
+function eventToggle(i,k){eventData(i)[k]=!eventData(i)[k];eventSave()}
+function eventThread(i){eventOpen.has(i)?eventOpen.delete(i):eventOpen.add(i);events()}
+function commentTree(i,parent=null,depth=0){return eventData(i).comments.filter(c=>c.parent===parent).map(c=>{let hidden=blocked.includes(c.name==='Anonymous'?'event-anon-'+i+'-'+c.id:c.name);return `<div class="eventcomment" style="margin-left:${depth?10:0}px">${hidden?'<p class="meta">Comment hidden</p>':`<div class="meta">${displayAuthor(c)}</div><p>${escapeHTML(c.text)}</p><div class="eventactions"><button class="small ${c.vote===1?'chosen':''}" onclick="eventVote(${i},'${c.id}',1)">↑ ${c.score}</button><button class="small ${c.vote===-1?'chosen':''}" onclick="eventVote(${i},'${c.id}',-1)">↓</button><button class="small" onclick="eventReply(${i},'${c.id}')">Reply</button><button class="small" onclick="eventReport(${i},'${c.id}')">Report</button>${c.own?'':`<button class="small" onclick="eventBlock(${i},'${c.id}')">Block</button>`}</div>`}${commentTree(i,c.id,depth+1)}</div>`}).join('')}
+function events(){let q=document.getElementById('eventSearch').value.toLowerCase();document.getElementById('eventList').innerHTML=`<button class="chip ${savedOnly?'active':''}" onclick="savedOnly=!savedOnly;events()">${savedOnly?'Showing saved · Show all':'Saved events'}</button>`+ (listings.map((e,i)=>({e,i})).filter(({e,i})=>e.join(' ').toLowerCase().includes(q)&&(!savedOnly||eventData(i).saved)).map(({e,i})=>{let d=eventData(i);return `<article class="panel event"><div class="tag">EXAMPLE EVENT · ${e[2]}</div><h3>${e[0]}</h3><p>${e[1]}</p><div class="eventactions"><button class="small" onclick="eventToggle(${i},'interested')">${d.interested?'Interested ✓':'Interested'}</button><button class="small" onclick="eventToggle(${i},'saved')">${d.saved?'Saved ✓':'Bookmark'}</button><button class="primary" onclick="eventPlan(${i})">Find company</button></div><p class="meta">Interest is private in this demo.</p><button class="small" onclick="eventThread(${i})">${eventOpen.has(i)?'Close discussion':'Discussion'} (${d.comments.length})</button>${eventOpen.has(i)?`<div class="eventdiscussion">${commentTree(i)}<form onsubmit="eventComment(event,${i})"><textarea required maxlength="500" placeholder="Join the discussion..."></textarea><input type="hidden" name="parent" value=""><div class="meta" id="replyto-${i}"></div><label><input style="width:auto" type="checkbox" name="anon" checked> Anonymous</label> <button class="primary">Send</button><button type="button" class="small" onclick="eventReply(${i},'')">Clear reply</button></form></div>`:''}</article>`}).join('')||'<p>No matching example events.</p>')}
+function eventReply(i,id){let f=document.getElementById('replyto-'+i).closest('form');f.elements.parent.value=id;document.getElementById('replyto-'+i).textContent=id?'Replying to '+eventData(i).comments.find(c=>c.id===id).name:'';f.querySelector('textarea').focus()}
+function eventComment(ev,i){ev.preventDefault();let f=ev.target,t=f.querySelector('textarea').value.trim();if(!t)return;eventData(i).comments.push({id:'c'+Date.now(),name:f.elements.anon.checked?'Anonymous':'You',text:t,score:0,parent:f.elements.parent.value||null,own:true});eventSave()}
+function eventVote(i,id,n){let c=eventData(i).comments.find(c=>c.id===id),old=c.vote||0;c.vote=old===n?0:n;c.score+=c.vote-old;eventSave()}
+function eventReport(i,id){if(confirm('Save a demo report? No moderator will be notified.')){let r=JSON.parse(localStorage.getItem('outthere-reports')||'[]');r.push({event:i,comment:id});localStorage.setItem('outthere-reports',JSON.stringify(r));alert('Report saved locally.')}}
+function eventBlock(i,id){let c=eventData(i).comments.find(c=>c.id===id);if(confirm('Block this demo account?')){blocked.push(c.name==='Anonymous'?'event-anon-'+i+'-'+id:c.name);localStorage.setItem('outthere-blocked',JSON.stringify(blocked));render();renderPlans();showBlocked();events()}}
+function eventPlan(i){openComposer('plan');document.getElementById('planTitle').value='Company for '+listings[i][0];document.getElementById('planText').value='Anyone interested in going to '+listings[i][0]+'?';document.getElementById('planCategory').value=listings[i][2];document.getElementById('planComposer').dataset.eventId=i;}
+
+
+
+function save() {
+  try{localStorage.setItem("outthere-v04-posts", JSON.stringify(posts));}catch(e){alert("Local storage is full or unavailable. Changes may not survive reload.");}
+}
+
+function escapeHTML(value) {
+  const element = document.createElement("div");
+  element.textContent = String(value);
+  return element.innerHTML;
+}
+
+function render() {
+ document.getElementById('filters').innerHTML=['New','Hot','Friends'].map(c=>`<button class="chip ${filter===c?'active':''}" onclick="setFilter('${c}')">${c}</button>`).join('');
+ let visible=posts.filter(p=>!blocked.includes(p.name==='Anonymous'?'anonymous-'+p.id:p.name)&&(filter!=='Friends'||profile.friends.includes(p.name)));
+ if(filter==='Hot') visible.sort((a,b)=>b.likes-a.likes);
+ document.getElementById('posts').innerHTML=visible.map(p=>`<article class="yak"><div class="yakbody"><div class="yakmeta">${displayAuthor(p)} · ${p.created?Math.max(0,Math.floor((Date.now()-p.created)/60000))+' min ago':(posts.indexOf(p)*8+4)+' min ago'} <button onclick="postMenu(${p.id})" aria-label="Post options">···</button></div><p>${escapeHTML(p.text)}</p>${p.photo&&/^data:image\/(png|jpeg|webp|gif);base64,/.test(p.photo)?`<img src="${p.photo}" alt="Shared photo">`:''}<button class="replylink" onclick="toggleThread(${p.id})">↳ ${ (p.comments||[]).length} replies</button><div id="thread-${p.id}" ${openThreads.has(p.id)?'':'hidden'}>${(p.comments||[]).map(c=>`<p class="threadreply">${escapeHTML(c)}</p>`).join('')}<form class="reply" onsubmit="addReply(event,${p.id})"><input placeholder="Write a reply" required maxlength="500"><button class="small">Reply</button></form></div></div><div class="votes"><button aria-label="Upvote" class="${p.vote===1?'chosen':''}" onclick="vote(${p.id},1)">⌃</button><strong>${p.likes}</strong><button aria-label="Downvote" class="${p.vote===-1?'chosen':''}" onclick="vote(${p.id},-1)">⌄</button></div></article>`).join('')||'<p>No posts yet.</p>';
+}
+const openThreads=new Set();
+function toggleThread(id){if(openThreads.has(id))openThreads.delete(id);else openThreads.add(id);render()}
+function addReply(e,id){e.preventDefault();let p=posts.find(p=>p.id===id),v=e.target.querySelector('input').value.trim();if(v){(p.comments??=[]).push(v);save();render()}}
+function vote(id,n){let p=posts.find(p=>p.id===id),old=p.vote||0;p.vote=old===n?0:n;p.likes+=p.vote-old;save();render()}
+function postMenu(id){let action=prompt('Post options: type hide, report or block');if(action==='hide')hidePost(id);if(action==='report')reportPost(id);if(action==='block')blockPost(id)}
+function setFilter(category) {
+  filter = category;
+  render();
+}
+
+async function createPost() {
+  const field = document.getElementById("postText");
+  const text = field.value.trim();
+  const file=document.getElementById("photo").files[0];
+  if (!text && !file) return;
+  if(file && file.size>1500000){alert("Choose a photo under 1.5 MB for this local demo.");return;}
+  const photo=file?await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)}):null;
+
+  posts.unshift({
+    id: Date.now(),
+    name: document.getElementById("anonymous").checked
+      ? "Anonymous" : "You",
+    own: true, created: Date.now(),
+    text: text, photo,
+    likes: 0,
+    comments: []
+  });
+
+  field.value = ""; document.getElementById("photo").value="";
+  document.getElementById("composer").classList.remove("open");
+  filter = "New";
+  save();
+  render();
+}
+
+function likePost(id) {
+  const post = posts.find(p => p.id === id);
+  post.liked = !post.liked;
+  post.likes += post.liked ? 1 : -1;
+  save();
+  render();
+}
+
+function commentPost(id) {
+  const comment = prompt("Write a reply");
+  if (!comment || !comment.trim()) return;
+  const post = posts.find(p => p.id === id);
+  post.comments = post.comments || [];
+  post.comments.push(comment.trim());
+  save();
+  render();
+}
+
+function hidePost(id) {
+  posts = posts.filter(p => p.id !== id);
+  save();
+  render();
+}
+
+function navigate(screen, button) {
+  document.querySelectorAll(".screen").forEach(s =>
+    s.classList.remove("active")
+  );
+  document.getElementById(screen).classList.add("active");
+  document.querySelectorAll("nav button").forEach(b =>
+    b.classList.remove("active")
+  );
+  if (button) button.classList.add("active");
+  window.scrollTo(0, 0);
+}
+
+document.getElementById("categories").innerHTML =
+  categories.filter(c => c !== "All").map(c => `
+    <div class="panel">
+      <h3>${c}</h3>
+      <button class="primary" onclick="
+        planFilter='${c}'; renderPlans();
+        navigate('plans', document.querySelectorAll('nav button')[1]);
+      ">Explore ${c}</button>
+    </div>
+  `).join("");
+
+
+const planSeed=[{id:201,name:'Jamie',title:'Techno tonight?',category:'Music',text:'Anyone into hard techno? Thinking of heading out later.',count:3},{id:202,name:'Sarah',title:'Coffee and a wander',category:'Coffee',text:'Heading towards Marina Market later. Company welcome.',count:2},{id:203,name:'Adam',title:'Sunday spin',category:'Cars',text:'Fancy a scenic drive around West Cork?',count:4},{id:204,name:'Sean',title:'Anyone online?',category:'Gaming',text:'A few games of GTA if anyone is around.',count:2}];
+let plans=JSON.parse(localStorage.getItem('outthere-v03-plans')||'null')||planSeed;let planFilter='All';
+function savePlans(){localStorage.setItem('outthere-v03-plans',JSON.stringify(plans));renderPlans()}
+function renderPlans(){document.getElementById('planFilters').innerHTML=categories.map(c=>`<button class="chip ${c===planFilter?'active':''}" onclick="planFilter='${c}';renderPlans()">${c}</button>`).join('');document.getElementById('planList').innerHTML=plans.filter(p=>!blocked.includes(p.name)&&(planFilter==='All'||p.category===planFilter)).map(p=>`<article class="panel"><div class="tag">${escapeHTML(p.category)} · OPEN INVITATION</div><h3 class="plan-title">${escapeHTML(p.title)}</h3><p>${escapeHTML(p.text)}</p><div class="meta">${displayAuthor(p)} · ${p.count+(p.interested?1:0)} interested</div><div class="plan-actions"><button class="${p.interested?'small':'primary'}" onclick="toggleInterest(${p.id})">${p.interested?'Interested ✓ · Undo':"I'm interested"}</button><button class="small" onclick="planReply(${p.id})">Discuss (${(p.replies||[]).length})</button><button class="small" onclick="reportPost(${p.id})">Report</button>${p.name==='You'?`<button class="small" onclick="closePlan(${p.id})">Close invitation</button>`:`<button class="small" onclick="blockPlan(${p.id})">Block</button>`}</div>${(p.replies||[]).map(r=>`<p class="meta">You: ${escapeHTML(r)}</p>`).join('')}</article>`).join('')||'<p>No invitations in this category.</p>'}
+function toggleInterest(id){let p=plans.find(p=>p.id===id);p.interested=!p.interested;savePlans()}
+function planReply(id){let r=prompt('Discuss this invitation');if(r&&r.trim()){let p=plans.find(p=>p.id===id);(p.replies??=[]).push(r.trim());savePlans()}}
+function closePlan(id){plans=plans.filter(p=>p.id!==id);savePlans()}
+function blockPlan(id){let p=plans.find(p=>p.id===id);if(confirm('Block this demo account?')){blocked.push(p.name);localStorage.setItem('outthere-blocked',JSON.stringify(blocked));render();showBlocked();renderPlans();events();renderPlans()}}
+function createPlan(){let t=document.getElementById('planTitle'),d=document.getElementById('planText');if(!t.value.trim())return;plans.unshift({id:Date.now(),name:'You',title:t.value.trim(),text:d.value.trim(),category:document.getElementById('planCategory').value,eventId:document.getElementById('planComposer').dataset.eventId??null,count:0});delete document.getElementById('planComposer').dataset.eventId;t.value='';d.value='';planFilter='All';document.getElementById('planComposer').hidden=true;savePlans()}
+
+const profileDefaults={name:'You',handle:'localuser',bio:'',photo:'',interests:[],friends:['Jamie','Sarah','Adam'],requests:['Emma'],notifications:false,discoverable:false,radius:'10'};
+let profile={...profileDefaults,...JSON.parse(localStorage.getItem('outthere-profile-v06')||'{}')};
+let removePending=false;
+function persistProfile(){try{localStorage.setItem('outthere-profile-v06',JSON.stringify(profile));return true}catch(e){alert('Could not save: browser storage is full or unavailable.');return false}}
+function safePhoto(p){return /^data:image\/(png|jpeg|webp|gif);base64,/.test(p||'')}
+function displayAuthor(p){return p.name==='You'?(safePhoto(profile.photo)?`<img class="ownavatar" src="${profile.photo}" alt="">`:'')+escapeHTML(profile.name):escapeHTML(p.name)}
+function profileNav(id){navigate(id,document.querySelector('nav button:last-child'))}
+function goProfile(){renderProfile();profileNav('profile')}
+function renderProfile(){document.getElementById('profileAvatar').innerHTML=safePhoto(profile.photo)?`<img src="${profile.photo}" alt="Your profile picture">`:escapeHTML(profile.name[0]||'?');document.getElementById('profileName').textContent=profile.name;document.getElementById('profileHandle').textContent='@'+profile.handle+' · Cork, Ireland';document.getElementById('profileBio').textContent=profile.bio||'Add a little something about yourself.';document.getElementById('profileInterests').innerHTML=profile.interests.map(x=>`<span class="chip">${escapeHTML(x)}</span>`).join('')||'<p class="meta">No interests selected.</p>';document.getElementById('profileMenu').innerHTML=['Friends','Friend requests','Messages','My posts','Saved events','My plans','Privacy and safety','Notifications','Location preferences','Account settings'].map((x,i)=>`<button onclick="profileDetail(${i})">${x}${i===0?' ('+profile.friends.length+')':i===1?' ('+profile.requests.length+')':''}<span>›</span></button>`).join('')}
+function editProfile(){removePending=false;document.getElementById('editName').value=profile.name;document.getElementById('editHandle').value=profile.handle;document.getElementById('editBio').value=profile.bio;document.getElementById('editPhoto').value='';document.getElementById('editInterests').innerHTML=[...categories.filter(x=>!['All','Local'].includes(x)),'Photography','Art','Sports','Travel','Film'].map(x=>`<label><input type="checkbox" value="${x}" ${profile.interests.includes(x)?'checked':''}> ${x}</label>`).join('');document.getElementById('profileEditor').showModal()}
+function removePicture(){removePending=true;document.getElementById('editPhoto').value='';alert('Picture will be removed when you save.')}
+async function saveProfile(e){e.preventDefault();let old=profile;let file=document.getElementById('editPhoto').files[0],photo=removePending?'':profile.photo;if(file){if(file.size>750000||!['image/png','image/jpeg','image/webp','image/gif'].includes(file.type)){alert('Choose a supported image under 750 KB.');return}photo=await new Promise((resolve,reject)=>{let r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)}).catch(()=>null);if(!photo)return}let name=document.getElementById('editName').value.trim();if(!name)return;profile={...profile,name,handle:document.getElementById('editHandle').value,bio:document.getElementById('editBio').value.trim(),photo,interests:[...document.querySelectorAll('#editInterests input:checked')].map(x=>x.value)};if(!persistProfile()){profile=old;return}document.getElementById('profileEditor').close();renderProfile();render();renderPlans();events()}
+function profileDetail(i){if(i===6){profileNav('privacy');return}if(i===4){savedOnly=true;document.getElementById('eventSearch').value='';events();navigate('discover',document.querySelectorAll('nav button')[3]);return}let titles=['Friends','Friend requests','Messages','My posts','Saved events','My plans','Privacy and safety','Notifications','Location preferences','Account settings'];document.getElementById('detailTitle').textContent=titles[i];let body='';if(i===0)body=profile.friends.filter(n=>!blocked.includes(n)).map(n=>`<div class="panel"><strong>${escapeHTML(n)}</strong><p><button class="small" onclick="friendAction('${n}',false)">Remove friend</button></p></div>`).join('');if(i===1)body=profile.requests.map(n=>`<div class="panel">${escapeHTML(n)} <button class="primary" onclick="requestAction('${n}',true)">Accept</button> <button class="small" onclick="requestAction('${n}',false)">Decline</button></div>`).join('');if(i===2)body='<div class="panel">Messaging is not connected in this prototype. Only friends will be able to message you by default.</div>';if(i===3)body=posts.filter(p=>p.own||p.name==='You'||(p.name==='Anonymous'&&p.created)).map(p=>`<div class="panel"><p>${escapeHTML(p.text)}</p><p class="meta">${p.name==='Anonymous'?'Anonymous · private history':'Named post'}</p><button class="small" onclick="hidePost(${p.id});profileDetail(3)">Delete local post</button></div>`).join('');if(i===5)body=plans.filter(p=>p.name==='You').map(p=>`<div class="panel"><h3>${escapeHTML(p.title)}</h3><p>${escapeHTML(p.text)}</p><button class="small" onclick="closePlan(${p.id});profileDetail(5)">Close invitation</button></div>`).join('');if(i===7)body=`<div class="panel"><label>Notification preference <input type="checkbox" style="width:auto" ${profile.notifications?'checked':''} onchange="profile.notifications=this.checked;persistProfile()"></label><p class="notice">No real notifications are sent.</p></div>`;if(i===8)body=`<div class="panel">Cork, Ireland<label>Preferred radius<select onchange="profile.radius=this.value;persistProfile()">${['5','10','25','50'].map(n=>`<option ${profile.radius===n?'selected':''}>${n}</option>`).join('')}</select></label><p class="notice">Radius in km. Saved preference only; no GPS filtering.</p></div>`;if(i===9)body='<div class="panel"><button class="small" onclick="editProfile()">Edit account details</button><p>Authentication, email and password management require a backend.</p><button class="small" onclick="resetProfile()">Reset local profile</button></div>';document.getElementById('detailBody').innerHTML=body||'<p class="meta">Nothing here yet.</p>';profileNav('profileDetail')}
+function friendAction(n){profile.friends=profile.friends.filter(x=>x!==n);persistProfile();render();profileDetail(0)}
+function requestAction(n,accept){profile.requests=profile.requests.filter(x=>x!==n);if(accept&&!profile.friends.includes(n))profile.friends.push(n);persistProfile();render();profileDetail(1)}
+function resetProfile(){if(confirm('Reset profile details and preferences? Posts and plans will remain.')){profile={...profileDefaults};persistProfile();goProfile();render();renderPlans();events()}}
+
+render(); events(); showBlocked(); renderPlans(); renderProfile();
+document.querySelectorAll('.privacyrow input').forEach((el,i)=>{const v=localStorage.getItem('outthere-pref-'+['requests','activity'][i]);if(v!==null)el.checked=JSON.parse(v)});
+</script>
+
+
+
+
+</body></html>
