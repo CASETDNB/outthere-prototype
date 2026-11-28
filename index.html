@@ -3,7 +3,7 @@
 <html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>outthere. — v0.8</title>
+<title>outthere. — v0.9</title>
 <style>[hidden]{display:none!important}
 :root {
   --bg: #111311;
@@ -177,20 +177,22 @@ body{background:#101110}.app{max-width:620px}header{display:flex;align-items:cen
 
 #feed .filters{justify-content:space-around;border-bottom:1px solid var(--border);margin-top:12px}#feed .chip{background:none;border:0;border-radius:0;color:var(--muted);flex:1}#feed .chip.active{color:var(--accent);border-bottom:2px solid var(--accent)}.yak{display:flex;gap:14px;padding:16px 4px;border-bottom:1px solid var(--border)}.yakbody{flex:1;min-width:0}.yakmeta{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}.yak p{font-size:16px;line-height:1.45;margin:8px 0 12px;overflow-wrap:anywhere}.yak button{background:none;border:0;color:var(--muted)}.yakmeta button{font-size:22px}.votes{display:flex;flex-direction:column;align-items:center;min-width:38px;color:var(--accent)}.votes button{font-size:30px;line-height:1;padding:5px}.votes button.chosen{color:var(--accent)}.yak img{max-width:100%;border-radius:10px}.replylink{padding:4px 0;font-size:13px}.threadreply{border-left:2px solid var(--border);padding-left:12px}.yak .reply{margin-top:12px}.yak .reply button{border:1px solid var(--border)}
 .eventactions{display:flex;gap:6px;flex-wrap:wrap}.eventcomment{border-left:1px solid var(--border);padding:10px 0 10px 10px;margin:8px 0}.eventcomment p{overflow-wrap:anywhere;margin:8px 0}.eventdiscussion{margin-top:14px}.eventactions .chosen{color:var(--accent)}
-.profilehero{text-align:center}.profileavatar{width:88px;height:88px;border-radius:50%;background:#343b32;color:var(--accent);display:grid;place-items:center;margin:0 auto 12px;font-size:36px;overflow:hidden}.profileavatar img{width:100%;height:100%;object-fit:cover}.profilemenu button{display:flex;justify-content:space-between;width:100%;padding:15px 4px;border:0;border-bottom:1px solid var(--border);background:transparent;color:var(--text);text-align:left}.profilemenu button:last-child{border:0}#editInterests label{display:inline-block;margin:5px 12px 8px 0}#editInterests input{width:auto}#profileInterests .chip{display:inline-block;margin:3px}.ownavatar{width:22px;height:22px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:5px}.musiccard{border:1px solid var(--border);border-radius:14px;padding:12px;margin:10px 0;background:#202420}.musiccard a{color:var(--accent)}.musiccard iframe{width:100%;border:0;border-radius:12px;margin-top:10px}.musiccard[hidden]{display:none}</style>
+.profilehero{text-align:center}.profileavatar{width:88px;height:88px;border-radius:50%;background:#343b32;color:var(--accent);display:grid;place-items:center;margin:0 auto 12px;font-size:36px;overflow:hidden}.profileavatar img{width:100%;height:100%;object-fit:cover}.profilemenu button{display:flex;justify-content:space-between;width:100%;padding:15px 4px;border:0;border-bottom:1px solid var(--border);background:transparent;color:var(--text);text-align:left}.profilemenu button:last-child{border:0}#editInterests label{display:inline-block;margin:5px 12px 8px 0}#editInterests input{width:auto}#profileInterests .chip{display:inline-block;margin:3px}.ownavatar{width:22px;height:22px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:5px}.musiccard{border:1px solid var(--border);border-radius:14px;padding:12px;margin:10px 0;background:#202420}.musiccard a{color:var(--accent)}.musiccard iframe{width:100%;border:0;border-radius:12px;margin-top:10px}.musiccard[hidden]{display:none}
+#activityGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}.activityTile{background:linear-gradient(145deg,#272e25,#1b201b);border:1px solid #394336;border-radius:18px;color:var(--text);text-align:left;padding:18px;min-height:110px;font-weight:700}.activityTile span{display:block;color:var(--accent);font-size:26px;margin-bottom:12px}.activityTile.selected{border-color:var(--accent)}.activityVenue{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--border)}nav button{font-size:11px} .yakmeta{gap:8px} .yak p{white-space:pre-wrap} #planFilters{display:none} .reply{flex-wrap:wrap} .reply input:not([type=checkbox]){flex:1;min-width:120px} [hidden]{display:none!important}
+</style>
 </head>
 <body>
 
 <div id="authGate" style="max-width:540px;margin:40px auto;padding:20px"><div class="logo">outthere<span>.</span></div><h1>Connected alpha</h1><p class="notice">Private testing only. Named profile details are visible to signed-in users. Anonymous posts hide your identity from other users, not administrators.</p><form id="loginForm"><input id="email" type="email" placeholder="Email" required autocomplete="email"><input id="password" type="password" minlength="8" placeholder="Password (8+ characters)" required autocomplete="current-password"><button class="primary">Log in</button></form><button class="small" id="signup">Register</button><p id="authStatus" role="status"></p></div><div class="app" id="connectedApp" hidden>
 <header>
   <div class="logo">outthere<span>.</span></div>
-  <div class="location">● Cork, Ireland · Connected alpha v0.8</div>
+  <div class="location">● Cork, Ireland · Connected alpha v0.9</div>
 </header>
 
 <main>
 
 <section id="feed" class="screen active">
-  <div class="feedtop"><h1>The Loop</h1><button class="small" onclick="navigate('privacy')">⚙ Settings</button></div><p class="subtitle">Keeping you in the loop.</p>
+  <div class="feedtop"><h1>Hangout</h1><button class="small" onclick="navigate('privacy')">⚙ Settings</button></div><p class="subtitle">Your city. Your people. No pressure.</p>
   <button class="small quick" onclick="openComposer('post')">What’s on your mind?　＋</button><div class="composer" id="composer">
     <textarea id="postText" placeholder="Share a thought, joke, question or local news"></textarea>
     <button type="button" class="small" onclick="$('musicPicker').hidden=!$('musicPicker').hidden">♫ Add music</button><div id="musicPicker" hidden class="musiccard"><label>Apple Music or Spotify song link<input id="musicUrl" type="url" placeholder="Paste a song link" maxlength="500"></label><p class="notice">Find a song, copy its share link and paste it here.</p><a href="https://music.apple.com/ie/search" target="_blank" rel="noopener noreferrer">Find on Apple Music</a> · <a href="https://open.spotify.com/search" target="_blank" rel="noopener noreferrer">Find on Spotify</a><p><button type="button" class="small" onclick="$('musicUrl').value='';$('musicPicker').hidden=true">Remove music</button></p></div>
@@ -205,7 +207,7 @@ body{background:#101110}.app{max-width:620px}header{display:flex;align-items:cen
 
   <p id="feedStatus" role="status" class="notice"></p><button class="small" onclick="refreshFeed()">Refresh feed</button><div class="filters" id="filters"></div><div id="posts"></div></section>
 
-<section id="plans" class="screen"><h1>Anyone up for…?</h1><p class="subtitle">Find company, without the commitment.</p><button class="primary" onclick="openComposer('plan')">＋ Open invitation</button><div id="planComposer" class="panel" hidden><input id="planTitle" placeholder="What do you fancy doing?"><select id="planCategory"><option>Music</option><option>Coffee</option><option>Cars</option><option>Gaming</option><option>Outdoors</option><option>Markets</option><option>Local</option></select><textarea id="planText" placeholder="Tell people a little more (optional)"></textarea><button class="primary" onclick="createPlan()">Share invitation</button><button class="small" onclick="document.getElementById('planComposer').hidden=true">Cancel</button></div><div class="filters" id="planFilters"></div><div id="planList"></div><p class="notice">Fictional invitations. Interest is not an RSVP. Meet in public and never share private addresses.</p></section>
+<section id="plans" class="screen"><h1>Out &amp; About</h1><p class="subtitle">What do you fancy doing?</p><div class="notice">Activity discovery · example venues, local invitations only</div><div id="activityGrid"></div><div id="activityDetail"></div><button class="primary" onclick="openComposer('plan')">＋ Open invitation (local demo)</button><div id="planComposer" class="panel" hidden><input id="planTitle" placeholder="What do you fancy doing?"><select id="planCategory"><option>Music</option><option>Coffee</option><option>Cars</option><option>Gaming</option><option>Outdoors</option><option>Markets</option><option>Local</option></select><textarea id="planText" placeholder="Tell people a little more (optional)"></textarea><button class="primary" onclick="createPlan()">Share invitation</button><button class="small" onclick="document.getElementById('planComposer').hidden=true">Cancel</button></div><div class="filters" id="planFilters"></div><div id="planList"></div><p class="notice">Invitations are stored on this device only. Interest is not an RSVP. Meet in public and never share private addresses.</p></section>
 <section id="map" class="screen">
   <h1>Explore nearby.</h1>
   <p class="subtitle">Discover places and local activity.</p>
@@ -232,7 +234,7 @@ body{background:#101110}.app{max-width:620px}header{display:flex;align-items:cen
 
 <section id="discover" class="screen">
   <h1>Explore Cork.</h1><button class="small" onclick="navigate('map')">⌖ Open venue map</button>
-  <p class="subtitle">Explore your interests.</p>
+  <p class="subtitle">Explore your interests. Example events and local discussions only.</p>
 <input id="eventSearch" placeholder="Search events, genres or interests" oninput="events()"><div id="eventList"></div>  <div id="categories">
     <div class="panel">
       <h3>Local</h3>
@@ -343,14 +345,14 @@ body{background:#101110}.app{max-width:620px}header{display:flex;align-items:cen
   </p>
 </section>
 
-<dialog id="createChoice"><h2>Create something</h2><button class="primary quick" onclick="openComposer('post')">Local post · thoughts and humour</button><button class="small quick" onclick="openComposer('plan')">Open invitation · find company</button><button class="small quick" onclick="this.closest('dialog').close()">Cancel</button></dialog></main>
+<dialog id="createChoice"><h2>Create something</h2><button class="primary quick" onclick="openComposer('post')">Hangout post · thoughts, music and spontaneous invitations</button><button class="small quick" onclick="openComposer('plan')">Out & About · find company</button><button class="small quick" onclick="this.closest('dialog').close()">Cancel</button></dialog></main>
 
 <nav>
   <button class="active" onclick="navigate('feed', this)">
-    <span>↻</span>Loop
+    <span>☏</span>Hangout
   </button>
   <button onclick="navigate('plans', this)" class="">
-    <span>♧</span>Plans
+    <span>↗</span>Out & About
   </button>
   <button class="create" onclick="openComposer()"><span>+</span>Create</button>
   <button onclick="navigate('discover', this)" class="">
@@ -564,4 +566,23 @@ const oldDetail=profileDetail;profileDetail=function(i){if(i===3||i===9){$('deta
 persistProfile=function(){return true};
 db.auth.onAuthStateChange((event,session)=>{setTimeout(()=>enter(session),0)});db.auth.getSession().then(r=>{if(r.error)$('authStatus').textContent=r.error.message;else enter(r.data.session)});
 setInterval(()=>{if(user&&!document.hidden&&!openThreads.size&&!musicOpen)refreshFeed()},15000);
+
+const activityGroups=[
+['Food & Coffee','☕','Coffee',['Coffee','Brunch','Food markets'],['Marina Market','City centre cafés']],
+['Music & Nightlife','♫','Music',['Gigs','Club nights','Live music'],['Cyprus Avenue','City centre music venues']],
+['Outdoors','↗','Outdoors',['Walks','Cycling','Hikes'],['Blackrock','Marina walkway']],
+['Sports & Fitness','⚡','Sports',['Gym','Running','Team sports'],['Public parks','Local sports facilities']],
+['Cars & Motors','◉','Cars',['Scenic drives','Cars and coffee','Photography'],['Public meeting places']],
+['Gaming','◇','Gaming',['Online games','Board games','Co-op'],['Online','Public gaming venues']],
+['Arts & Culture','✦','Art',['Galleries','Photography','Museums'],['Crawford Art Gallery area','City centre']],
+['Days Out','⌖','Markets',['Markets','Day trips','Exploring'],['Marina Market','Cork city centre']]];
+let activeActivity=null,activeSub=null;
+for(const group of activityGroups){if(![...$('planCategory').options].some(o=>o.value===group[2]))$('planCategory').add(new Option(group[2],group[2]));}
+function drawActivities(){let root=$('activityGrid');root.replaceChildren();activityGroups.forEach((g,i)=>{let b=btn('',()=>chooseActivity(i));b.className='activityTile'+(activeActivity===i?' selected':'');b.append(el('span',g[1]),document.createTextNode(g[0]));root.append(b)})}
+function chooseActivity(i){activeActivity=i;activeSub=null;let g=activityGroups[i];planFilter=g[2];drawActivities();renderPlans();let d=$('activityDetail');d.replaceChildren(el('h2',g[0]),el('p','Choose an activity','notice'));let chips=el('div',undefined,'filters');g[3].forEach(sub=>chips.append(btn(sub,()=>chooseSub(i,sub))));d.append(chips);$('planList').hidden=true;}
+function chooseSub(i,sub){activeSub=sub;let g=activityGroups[i],d=$('activityDetail');d.replaceChildren(el('h2',sub),btn('← Other activities',()=>chooseActivity(i)),el('p','Example places to consider — not live listings.','notice'));for(let place of g[4]){let r=el('div',undefined,'activityVenue');r.append(el('strong',place),btn('Find company',()=>{openComposer('plan');$('planCategory').value=g[2];$('planTitle').value=sub+' · '+place;}));d.append(r)}d.append(btn('Create an open invitation',()=>{openComposer('plan');$('planCategory').value=g[2];$('planTitle').value=sub;}),el('h3','Open invitations · local demo'));$('planList').hidden=false;renderPlans()}
+const priorOpen=openComposer;openComposer=function(type){priorOpen(type);if(type==='plan'){$('planList').hidden=false;if(activeActivity!==null)$('planCategory').value=activityGroups[activeActivity][2];}};
+const priorEventPlan=eventPlan;eventPlan=function(i){priorEventPlan(i);$('planList').hidden=false;};
+drawActivities();$('planList').hidden=true;
+let inviteButton=btn('↗ Ask for company',()=>{openComposer('post');$('postText').value='Anyone up for ';$('postText').focus()});$('composer').prepend(inviteButton);
 </script></body></html>
