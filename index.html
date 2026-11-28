@@ -3,8 +3,8 @@
 <html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>outthere. — v0.3</title>
-<style>
+<title>outthere. — v0.7</title>
+<style>[hidden]{display:none!important}
 :root {
   --bg: #111311;
   --surface: #1c1f1c;
@@ -181,10 +181,10 @@ body{background:#101110}.app{max-width:620px}header{display:flex;align-items:cen
 </head>
 <body>
 
-<div class="app">
+<div id="authGate" style="max-width:540px;margin:40px auto;padding:20px"><div class="logo">outthere<span>.</span></div><h1>Connected alpha</h1><p class="notice">Private testing only. Named profile details are visible to signed-in users. Anonymous posts hide your identity from other users, not administrators.</p><form id="loginForm"><input id="email" type="email" placeholder="Email" required autocomplete="email"><input id="password" type="password" minlength="8" placeholder="Password (8+ characters)" required autocomplete="current-password"><button class="primary">Log in</button></form><button class="small" id="signup">Register</button><p id="authStatus" role="status"></p></div><div class="app" id="connectedApp" hidden>
 <header>
   <div class="logo">outthere<span>.</span></div>
-  <div class="location">● Cork, Ireland · Demo v0.3</div>
+  <div class="location">● Cork, Ireland · Connected alpha v0.7</div>
 </header>
 
 <main>
@@ -193,7 +193,7 @@ body{background:#101110}.app{max-width:620px}header{display:flex;align-items:cen
   <div class="feedtop"><h1>Bulletin board</h1><button class="small" onclick="navigate('privacy')">⚙ Settings</button></div><p class="subtitle">Cork City · Local conversation</p>
   <button class="small quick" onclick="openComposer('post')">What’s on your mind?　＋</button><div class="composer" id="composer">
     <textarea id="postText" placeholder="Share a thought, joke, question or local news"></textarea>
-    <label class="notice">Optional photo <input type="file" id="photo" accept="image/*"></label>
+    <p class="notice">Text posts only in connected alpha.</p>
     <div class="composer-bottom">
       <label>
         <input type="checkbox" id="anonymous" checked>
@@ -203,7 +203,7 @@ body{background:#101110}.app{max-width:620px}header{display:flex;align-items:cen
     </div>
   </div>
 
-  <div class="filters" id="filters"></div><div id="posts"></div></section>
+  <p id="feedStatus" role="status" class="notice"></p><button class="small" onclick="refreshFeed()">Refresh feed</button><div class="filters" id="filters"></div><div id="posts"></div></section>
 
 <section id="plans" class="screen"><h1>Anyone up for…?</h1><p class="subtitle">Find company, without the commitment.</p><button class="primary" onclick="openComposer('plan')">＋ Open invitation</button><div id="planComposer" class="panel" hidden><input id="planTitle" placeholder="What do you fancy doing?"><select id="planCategory"><option>Music</option><option>Coffee</option><option>Cars</option><option>Gaming</option><option>Outdoors</option><option>Markets</option><option>Local</option></select><textarea id="planText" placeholder="Tell people a little more (optional)"></textarea><button class="primary" onclick="createPlan()">Share invitation</button><button class="small" onclick="document.getElementById('planComposer').hidden=true">Cancel</button></div><div class="filters" id="planFilters"></div><div id="planList"></div><p class="notice">Fictional invitations. Interest is not an RSVP. Meet in public and never share private addresses.</p></section>
 <section id="map" class="screen">
@@ -293,14 +293,14 @@ body{background:#101110}.app{max-width:620px}header{display:flex;align-items:cen
 </section>
 
 <section id="profile" class="screen">
-<h1>My profile</h1><p class="subtitle">Your space, your rules.</p>
+<h1>My profile</h1><button class="small" onclick="logout()">Log out</button><p class="subtitle">Your space, your rules.</p>
 <div class="panel profilehero"><div id="profileAvatar" class="profileavatar">?</div><h2 id="profileName"></h2><p id="profileHandle" class="meta"></p><p id="profileBio"></p><button class="primary" onclick="editProfile()">Edit profile</button></div>
 <div class="panel"><h3>My interests</h3><div id="profileInterests"></div></div>
 <div class="panel profilemenu" id="profileMenu"></div>
-<p class="notice">Private account dashboard · local demonstration only.</p>
+<p class="notice">Account dashboard · friends and preferences are local demos.</p>
 </section>
 <section id="profileDetail" class="screen"><button class="small" onclick="goProfile()">← Profile</button><h1 id="detailTitle"></h1><div id="detailBody"></div></section>
-<dialog id="profileEditor"><form onsubmit="saveProfile(event)"><h2>Edit profile</h2><label>Display name<input id="editName" maxlength="40" required></label><label>Username<input id="editHandle" maxlength="24" pattern="[A-Za-z0-9_.]+" required></label><label>Bio<textarea id="editBio" maxlength="200"></textarea></label><label>Optional profile picture<input id="editPhoto" type="file" accept="image/png,image/jpeg,image/webp,image/gif"></label><button type="button" class="small" onclick="removePicture()">Remove picture</button><h3>Interests</h3><div id="editInterests"></div><button class="primary">Save changes</button> <button type="button" class="small" onclick="this.closest('dialog').close()">Cancel</button></form></dialog>
+<dialog id="profileEditor"><form onsubmit="saveProfile(event)"><h2>Edit profile</h2><label>Display name<input id="editName" maxlength="40" required></label><label>Username<input id="editHandle" maxlength="24" pattern="[A-Za-z0-9_.]+" required></label><label>Bio<textarea id="editBio" maxlength="200"></textarea></label><label>Profile picture (not connected yet)<input id="editPhoto" type="file" disabled></label><h3>Interests</h3><div id="editInterests"></div><button class="primary">Save changes</button> <button type="button" class="small" onclick="this.closest('dialog').close()">Cancel</button></form></dialog>
 <section id="friends" class="screen"><button class="small" onclick="goProfile()">← Profile</button>
   <h1>Your circle.</h1>
   <p class="subtitle">Good company, without the pressure.</p>
@@ -339,11 +339,11 @@ body{background:#101110}.app{max-width:620px}header{display:flex;align-items:cen
   </div>
 <div class="panel"><h3>Privacy preferences (demo)</h3><label class="privacyrow">Allow friend requests <input type="checkbox" checked onchange="pref(this,'requests')"></label><label class="privacyrow">Share activity with friends <input type="checkbox" onchange="pref(this,'activity')"></label><h3>Blocked accounts</h3><div id="blockedList"></div></div>  <p class="notice">
     These are proposed safety policies.
-    This local prototype has no real accounts or backend.
+    Blocking and reporting are not connected yet. Do not use for public testing.
   </p>
 </section>
 
-<dialog id="createChoice"><h2>Create something</h2><button class="primary quick" onclick="openComposer('post')">Local post · thoughts, humour, photos</button><button class="small quick" onclick="openComposer('plan')">Open invitation · find company</button><button class="small quick" onclick="this.closest('dialog').close()">Cancel</button></dialog></main>
+<dialog id="createChoice"><h2>Create something</h2><button class="primary quick" onclick="openComposer('post')">Local post · thoughts and humour</button><button class="small quick" onclick="openComposer('plan')">Open invitation · find company</button><button class="small quick" onclick="this.closest('dialog').close()">Cancel</button></dialog></main>
 
 <nav>
   <button class="active" onclick="navigate('feed', this)">
@@ -528,11 +528,34 @@ function friendAction(n){profile.friends=profile.friends.filter(x=>x!==n);persis
 function requestAction(n,accept){profile.requests=profile.requests.filter(x=>x!==n);if(accept&&!profile.friends.includes(n))profile.friends.push(n);persistProfile();render();profileDetail(1)}
 function resetProfile(){if(confirm('Reset profile details and preferences? Posts and plans will remain.')){profile={...profileDefaults};persistProfile();goProfile();render();renderPlans();events()}}
 
-render(); events(); showBlocked(); renderPlans(); renderProfile();
+events(); showBlocked(); renderPlans(); renderProfile();
 document.querySelectorAll('.privacyrow input').forEach((el,i)=>{const v=localStorage.getItem('outthere-pref-'+['requests','activity'][i]);if(v!==null)el.checked=JSON.parse(v)});
 </script>
 
 
 
 
-</body></html>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+const db=window.supabase.createClient('https://rssxovzuezvmajcxkhru.supabase.co','sb_publishable_WPwbY3sgQ028d66X2gD35Q_casdigiy');
+let user=null, generation=0, loading=false, rows=[], replies=[], scores={}, names={}, hiddenPosts=new Set(), chosenVotes={};
+const $=id=>document.getElementById(id);
+function status(t){$('feedStatus').textContent=t}
+function check(r){if(r.error)throw r.error;return r.data}
+function author(r){return r.anonymous?'Anonymous':(names[r.display_author]||'Member')}
+function el(tag,text,cls){let n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n}
+function btn(text,fn){let b=el('button',text,'small');b.type='button';b.onclick=fn;return b}
+async function action(fn){try{await fn()}catch(e){status(e.message||'Request failed');alert(e.message||'Request failed')}}
+async function refreshFeed(){if(!user||loading)return;loading=true;let g=generation;try{let [p,c,v,n]=await Promise.all([db.from('posts').select('id,display_author,body,anonymous,created_at').eq('area','Cork').order('created_at',{ascending:false}).limit(100),db.from('comments').select('id,post_id,parent_id,display_author,body,anonymous,created_at').order('created_at').limit(1000),db.rpc('get_post_scores'),db.from('profiles').select('id,display_name').limit(1000)]);if(g!==generation)return;rows=check(p);replies=check(c);scores=Object.fromEntries(check(v).map(x=>[x.post_id,x.score]));names=Object.fromEntries(check(n).map(x=>[x.id,x.display_name]));render();status('Updated '+new Date().toLocaleTimeString())}catch(e){if(g===generation)status(e.message)}finally{loading=false}}
+render=function(){if(!user)return;$('filters').replaceChildren(...['New','Hot'].map(x=>{let b=btn(x,()=>{filter=x;render()});b.className='chip '+(filter===x?'active':'');return b}));let list=rows.filter(x=>!hiddenPosts.has(x.id));if(filter==='Hot')list.sort((a,b)=>(scores[b.id]||0)-(scores[a.id]||0));let root=$('posts');root.replaceChildren();if(!list.length)root.append(el('p','No shared posts yet. Be the first!'));for(let p of list){let a=el('article',undefined,'yak'),body=el('div',undefined,'yakbody'),v=el('div',undefined,'votes');body.append(el('div',author(p)+' · '+new Date(p.created_at).toLocaleString(),'yakmeta'),el('p',p.body));let cs=replies.filter(c=>c.post_id===p.id);body.append(btn('Replies ('+cs.length+')',()=>{openThreads.has(p.id)?openThreads.delete(p.id):openThreads.add(p.id);render()}),btn('Hide locally',()=>{hiddenPosts.add(p.id);render()}));if(openThreads.has(p.id)){let thread=el('div');function form(parent){let f=el('form',undefined,'reply'),i=el('input');i.placeholder='Write a reply';i.required=true;i.maxLength=2000;let label=el('label','Anonymous'),anon=el('input');anon.type='checkbox';anon.checked=true;anon.style.width='auto';label.prepend(anon);let send=el('button','Send','small');f.append(i,label,send);f.onsubmit=e=>{e.preventDefault();action(async()=>{send.disabled=true;try{check(await db.rpc('create_comment',{p_post:p.id,p_body:i.value.trim(),p_anonymous:anon.checked,p_parent:parent}));i.value='';await refreshFeed()}finally{send.disabled=false}})};return f}function branch(parent,depth){for(let c of cs.filter(c=>c.parent_id===parent)){let d=el('div',undefined,'threadreply');d.style.marginLeft=Math.min(depth,3)*8+'px';d.append(el('div',author(c),'meta'),el('p',c.body),btn('Reply',()=>{d.append(form(c.id))}));thread.append(d);if(depth<30)branch(c.id,depth+1)}}branch(null,0);thread.append(form(null));body.append(thread)}for(let n of [1,-1]){let b=btn(n===1?'⌃':'⌄',()=>action(async()=>{let val=chosenVotes[p.id]===n?0:n;check(await db.rpc('vote_post',{p_post:p.id,p_value:val}));chosenVotes[p.id]=val;await refreshFeed()}));if(n===-1)v.append(el('strong',String(scores[p.id]||0)));v.append(b)}a.append(body,v);root.append(a)}};
+createPost=async function(){if(!user)return;let t=$('postText').value.trim();if(!t)return;await action(async()=>{check(await db.rpc('create_post',{p_body:t,p_anonymous:$('anonymous').checked}));$('postText').value='';$('composer').classList.remove('open');filter='New';await refreshFeed()})};
+async function enter(session){let next=session?.user||null;if(user?.id===next?.id&&user)return;generation++;user=next;rows=[];replies=[];names={};scores={};chosenVotes={};hiddenPosts.clear();openThreads.clear();$('connectedApp').hidden=true;$('authGate').hidden=false;if(!user)return;try{let r=check(await db.from('profiles').select('display_name,username,bio,interests').eq('id',user.id).maybeSingle());if(!r){check(await db.from('profiles').insert({id:user.id,display_name:'New user'}));r={display_name:'New user',username:null,bio:'',interests:[]}}profile={...profileDefaults,name:r.display_name,handle:r.username||'',bio:r.bio||'',photo:'',interests:r.interests||[]};$('authGate').hidden=true;$('connectedApp').hidden=false;renderProfile();renderPlans();events();navigate('feed',document.querySelector('nav button'));await refreshFeed()}catch(e){$('authStatus').textContent=e.message;user=null}}
+$('loginForm').onsubmit=async e=>{e.preventDefault();$('authStatus').textContent='Signing in…';try{let r=check(await db.auth.signInWithPassword({email:$('email').value,password:$('password').value}));$('password').value='';await enter(r.session)}catch(e){$('authStatus').textContent=e.message}};
+$('signup').onclick=async()=>{if(!$('loginForm').reportValidity())return;try{let r=check(await db.auth.signUp({email:$('email').value,password:$('password').value,options:{emailRedirectTo:'https://casetdnb.github.io/outthere-prototype/'}}));$('password').value='';$('authStatus').textContent='Check your email for confirmation. Test email delivery may be restricted.';if(r.session)await enter(r.session)}catch(e){$('authStatus').textContent=e.message}};
+async function logout(){await action(async()=>{check(await db.auth.signOut());await enter(null);$('authStatus').textContent='Signed out.'})}
+saveProfile=async function(e){e.preventDefault();await action(async()=>{let data={display_name:$('editName').value.trim(),username:$('editHandle').value.trim(),bio:$('editBio').value.trim(),interests:[...document.querySelectorAll('#editInterests input:checked')].map(x=>x.value)};check(await db.from('profiles').update(data).eq('id',user.id));Object.assign(profile,{name:data.display_name,handle:data.username,bio:data.bio,interests:data.interests});$('profileEditor').close();renderProfile();await refreshFeed()})};
+const oldDetail=profileDetail;profileDetail=function(i){if(i===3||i===9){$('detailTitle').textContent=i===3?'My posts':'Account settings';$('detailBody').replaceChildren(el('p',i===3?'Private post history and deletion are not connected yet.':'Email and password changes are not connected yet.'));if(i===9)$('detailBody').append(btn('Log out',logout));profileNav('profileDetail')}else oldDetail(i)};
+// Local demo preferences must not persist real profile data.
+persistProfile=function(){return true};
+db.auth.onAuthStateChange((event,session)=>{setTimeout(()=>enter(session),0)});db.auth.getSession().then(r=>{if(r.error)$('authStatus').textContent=r.error.message;else enter(r.data.session)});
+setInterval(()=>{if(user&&!document.hidden&&!openThreads.size)refreshFeed()},15000);
+</script></body></html>
