@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<!-- saved from url=(0062)file:///Users/alex/Desktop/Social%20App%20Prototype/index.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>outthere. — Nothing planned.</title>
+<style>
+:root {
+  --bg: #111311;
+  --surface: #1c1f1c;
+  --border: #303530;
+  --accent: #bdfc77;
+  --text: #f4f5f2;
+  --muted: #939b93;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+}
+button, input, textarea, select { font: inherit; }
+button { cursor: pointer; }
+.app {
+  max-width: 540px;
+  min-height: 100vh;
+  margin: auto;
+  padding-bottom: 100px;
+}
+header {
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  padding: 20px;
+  z-index: 10;
+  border-bottom: 1px solid var(--border);
+}
+.logo {
+  font-size: 32px;
+  font-weight: 900;
+  letter-spacing: -2px;
+}
+.logo span { color: var(--accent); }
+.location {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 5px;
+}
+main { padding: 20px; }
+h1 {
+  font-size: 30px;
+  letter-spacing: -1px;
+  margin: 0 0 8px;
+}
+.subtitle {
+  color: var(--muted);
+  line-height: 1.5;
+  margin-bottom: 24px;
+}
+.filters {
+  display: flex;
+  overflow-x: auto;
+  gap: 8px;
+  padding: 12px 0;
+}
+.chip {
+  white-space: nowrap;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 9px 15px;
+  border-radius: 30px;
+}
+.chip.active {
+  background: var(--accent);
+  color: #111;
+  border-color: var(--accent);
+}
+.composer, .post, .panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 16px;
+  margin-bottom: 14px;
+}
+textarea, input, select {
+  width: 100%;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+.primary {
+  background: var(--accent);
+  color: #111;
+  border: 0;
+  border-radius: 10px;
+  padding: 11px 16px;
+  font-weight: 700;
+}
+.composer-bottom, .post-header, .actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.composer-bottom { justify-content: space-between; }
+.composer-bottom input {
+  width: auto;
+  margin: 0;
+}
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #343b32;
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+}
+.meta {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.post p { line-height: 1.55; }
+.actions button {
+  background: transparent;
+  color: var(--muted);
+  border: 0;
+  padding: 8px 0;
+}
+.actions button.liked { color: var(--accent); }
+nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 540px;
+  background: #181b18;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-around;
+  padding: 14px 0 24px;
+}
+nav button {
+  background: transparent;
+  border: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+nav button span {
+  display: block;
+  font-size: 23px;
+  margin-bottom: 5px;
+}
+nav button.active { color: var(--accent); }
+.screen { display: none; }
+.screen.active { display: block; }
+.notice {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+<header>
+  <div class="logo">outthere<span>.</span></div>
+  <div class="location">● Cork, Ireland · Prototype</div>
+</header>
+
+<main>
+
+<section id="feed" class="screen active">
+  <h1>Nothing planned.<br>Everything possible.</h1>
+  <div class="subtitle">
+    See what's happening. Find some company.
+    Go wherever the day takes you.
+  </div>
+
+  <div class="composer">
+    <textarea id="postText" placeholder="What's happening around you?"></textarea>
+    <select id="postCategory">
+      <option>Local</option>
+      <option>Music</option>
+      <option>Cars</option>
+      <option>Gaming</option>
+      <option>Markets</option>
+      <option>Outdoors</option>
+      <option>Coffee</option>
+    </select>
+    <div class="composer-bottom">
+      <label>
+        <input type="checkbox" id="anonymous">
+        Anonymous
+      </label>
+      <button class="primary" onclick="createPost()">Post</button>
+    </div>
+  </div>
+
+  <div class="filters" id="filters">
+      <button class="chip " onclick="setFilter('All')">All</button>
+    
+      <button class="chip active" onclick="setFilter('Local')">Local</button>
+    
+      <button class="chip " onclick="setFilter('Music')">Music</button>
+    
+      <button class="chip " onclick="setFilter('Cars')">Cars</button>
+    
+      <button class="chip " onclick="setFilter('Gaming')">Gaming</button>
+    
+      <button class="chip " onclick="setFilter('Markets')">Markets</button>
+    
+      <button class="chip " onclick="setFilter('Outdoors')">Outdoors</button>
+    
+      <button class="chip " onclick="setFilter('Coffee')">Coffee</button>
+    </div>
+  <div id="posts">
+      <article class="post">
+        <div class="post-header">
+          <div class="avatar">
+            A
+          </div>
+          <div>
+            <strong>Anonymous</strong>
+            <div class="meta">
+              Local · Cork
+            </div>
+          </div>
+        </div>
+        <p>Anything interesting happening around Cork today? Absolutely no plans.</p>
+        <div class="actions">
+          <button class="" onclick="likePost(1)">
+            ↑ 12
+          </button>
+          <button onclick="commentPost(1)">
+            Reply (0)
+          </button>
+          <button onclick="hidePost(1)">Hide</button>
+        </div>
+        
+      </article>
+    </div>
+</section>
+
+<section id="map" class="screen">
+  <h1>Explore nearby.</h1>
+  <p class="subtitle">Discover places and local activity.</p>
+  <div class="panel">
+    <h3>Marina Market</h3>
+    <p>Food, coffee and exploring.</p>
+    <div class="meta">Example activity: 8 people</div>
+  </div>
+  <div class="panel">
+    <h3>Cyprus Avenue</h3>
+    <p>Live music and events.</p>
+    <div class="meta">Example activity: 12 people</div>
+  </div>
+  <div class="panel">
+    <h3>Blackrock</h3>
+    <p>Walking, cycling and coffee.</p>
+    <div class="meta">Example activity: 4 people</div>
+  </div>
+  <p class="notice">
+    Simulated venue listings. No live locations
+    or individual GPS tracking.
+  </p>
+</section>
+
+<section id="discover" class="screen">
+  <h1>Find your thing.</h1>
+  <p class="subtitle">Explore your interests.</p>
+  <div id="categories">
+    <div class="panel">
+      <h3>Local</h3>
+      <button class="primary" onclick="
+        setFilter('Local');
+        navigate('feed', document.querySelector('nav button'));
+      ">Explore Local</button>
+    </div>
+  
+    <div class="panel">
+      <h3>Music</h3>
+      <button class="primary" onclick="
+        setFilter('Music');
+        navigate('feed', document.querySelector('nav button'));
+      ">Explore Music</button>
+    </div>
+  
+    <div class="panel">
+      <h3>Cars</h3>
+      <button class="primary" onclick="
+        setFilter('Cars');
+        navigate('feed', document.querySelector('nav button'));
+      ">Explore Cars</button>
+    </div>
+  
+    <div class="panel">
+      <h3>Gaming</h3>
+      <button class="primary" onclick="
+        setFilter('Gaming');
+        navigate('feed', document.querySelector('nav button'));
+      ">Explore Gaming</button>
+    </div>
+  
+    <div class="panel">
+      <h3>Markets</h3>
+      <button class="primary" onclick="
+        setFilter('Markets');
+        navigate('feed', document.querySelector('nav button'));
+      ">Explore Markets</button>
+    </div>
+  
+    <div class="panel">
+      <h3>Outdoors</h3>
+      <button class="primary" onclick="
+        setFilter('Outdoors');
+        navigate('feed', document.querySelector('nav button'));
+      ">Explore Outdoors</button>
+    </div>
+  
+    <div class="panel">
+      <h3>Coffee</h3>
+      <button class="primary" onclick="
+        setFilter('Coffee');
+        navigate('feed', document.querySelector('nav button'));
+      ">Explore Coffee</button>
+    </div>
+  </div>
+</section>
+
+<section id="friends" class="screen">
+  <h1>Your circle.</h1>
+  <p class="subtitle">Good company, without the pressure.</p>
+  <div class="panel">
+    <h3>Jamie</h3>
+    <p>Cars · Music · Photography</p>
+    <div class="meta">Open to socialising</div>
+  </div>
+  <div class="panel">
+    <h3>Sarah</h3>
+    <p>Markets · Coffee · Outdoors</p>
+    <div class="meta">No shared activity</div>
+  </div>
+  <div class="panel">
+    <h3>Adam</h3>
+    <p>Gaming · Music</p>
+    <div class="meta">Playing online</div>
+  </div>
+</section>
+
+<section id="privacy" class="screen">
+  <h1>Your space.</h1>
+  <p class="subtitle">Your privacy. Your rules.</p>
+  <div class="panel">
+    <h3>Location privacy</h3>
+    <p>Exact personal locations are never publicly displayed.</p>
+  </div>
+  <div class="panel">
+    <h3>Messaging</h3>
+    <p>Private messages from strangers are disabled by default.</p>
+  </div>
+  <div class="panel">
+    <h3>Community safety</h3>
+    <p>No harassment, stalking, unwanted sexual messages
+    or repeated unwanted contact.</p>
+  </div>
+  <p class="notice">
+    These are proposed safety policies.
+    This local prototype has no real accounts or backend.
+  </p>
+</section>
+
+</main>
+
+<nav>
+  <button class="active" onclick="navigate('feed', this)">
+    <span>⌂</span>Feed
+  </button>
+  <button onclick="navigate('map', this)" class="">
+    <span>⌖</span>Nearby
+  </button>
+  <button onclick="navigate('discover', this)" class="">
+    <span>◇</span>Discover
+  </button>
+  <button onclick="navigate('friends', this)" class="">
+    <span>♧</span>Friends
+  </button>
+  <button onclick="navigate('privacy', this)" class="">
+    <span>⚙</span>Privacy
+  </button>
+</nav>
+</div>
+
+<script>
+const categories = [
+  "All", "Local", "Music", "Cars", "Gaming",
+  "Markets", "Outdoors", "Coffee"
+];
+
+const initialPosts = [
+  {
+    id: 1, name: "Anonymous", category: "Local",
+    text: "Anything interesting happening around Cork today? Absolutely no plans.",
+    likes: 12
+  },
+  {
+    id: 2, name: "Sarah", category: "Markets",
+    text: "Heading to Marina Market for a wander and some food. Company welcome!",
+    likes: 8
+  },
+  {
+    id: 3, name: "Jamie", category: "Cars",
+    text: "Anyone fancy a coffee and a scenic drive around West Cork?",
+    likes: 16
+  },
+  {
+    id: 4, name: "Adam", category: "Gaming",
+    text: "Anyone up for a few games of GTA? Nothing serious, just a laugh.",
+    likes: 5
+  },
+  {
+    id: 5, name: "Sean", category: "Music",
+    text: "Any metalheads around Cork? Looking for new gigs to check out.",
+    likes: 9
+  },
+  {
+    id: 6, name: "Emma", category: "Outdoors",
+    text: "Going for a wander around Blackrock. Anyone fancy joining?",
+    likes: 7
+  }
+];
+
+let posts = JSON.parse(
+  localStorage.getItem("outthere-posts") || "null"
+) || initialPosts;
+
+let filter = "All";
+
+function save() {
+  localStorage.setItem("outthere-posts", JSON.stringify(posts));
+}
+
+function escapeHTML(value) {
+  const element = document.createElement("div");
+  element.textContent = String(value);
+  return element.innerHTML;
+}
+
+function render() {
+  document.getElementById("filters").innerHTML =
+    categories.map(c => `
+      <button class="chip ${filter === c ? "active" : ""}"
+        onclick="setFilter('${c}')">${c}</button>
+    `).join("");
+
+  const visible = posts.filter(p =>
+    filter === "All" || p.category === filter
+  );
+
+  document.getElementById("posts").innerHTML =
+    visible.length ? visible.map(p => `
+      <article class="post">
+        <div class="post-header">
+          <div class="avatar">
+            ${escapeHTML(p.name[0])}
+          </div>
+          <div>
+            <strong>${escapeHTML(p.name)}</strong>
+            <div class="meta">
+              ${escapeHTML(p.category)} · Cork
+            </div>
+          </div>
+        </div>
+        <p>${escapeHTML(p.text)}</p>
+        <div class="actions">
+          <button class="${p.liked ? "liked" : ""}"
+            onclick="likePost(${p.id})">
+            ↑ ${p.likes}
+          </button>
+          <button onclick="commentPost(${p.id})">
+            Reply (${(p.comments || []).length})
+          </button>
+          <button onclick="hidePost(${p.id})">Hide</button>
+        </div>
+        ${(p.comments || []).map(c =>
+          `<p class="meta">You: ${escapeHTML(c)}</p>`
+        ).join("")}
+      </article>
+    `).join("") : "<p>No posts in this category yet.</p>";
+}
+
+function setFilter(category) {
+  filter = category;
+  render();
+}
+
+function createPost() {
+  const field = document.getElementById("postText");
+  const text = field.value.trim();
+  if (!text) return;
+
+  posts.unshift({
+    id: Date.now(),
+    name: document.getElementById("anonymous").checked
+      ? "Anonymous" : "You",
+    category: document.getElementById("postCategory").value,
+    text: text,
+    likes: 0,
+    comments: []
+  });
+
+  field.value = "";
+  filter = "All";
+  save();
+  render();
+}
+
+function likePost(id) {
+  const post = posts.find(p => p.id === id);
+  post.liked = !post.liked;
+  post.likes += post.liked ? 1 : -1;
+  save();
+  render();
+}
+
+function commentPost(id) {
+  const comment = prompt("Write a reply");
+  if (!comment || !comment.trim()) return;
+  const post = posts.find(p => p.id === id);
+  post.comments = post.comments || [];
+  post.comments.push(comment.trim());
+  save();
+  render();
+}
+
+function hidePost(id) {
+  posts = posts.filter(p => p.id !== id);
+  save();
+  render();
+}
+
+function navigate(screen, button) {
+  document.querySelectorAll(".screen").forEach(s =>
+    s.classList.remove("active")
+  );
+  document.getElementById(screen).classList.add("active");
+  document.querySelectorAll("nav button").forEach(b =>
+    b.classList.remove("active")
+  );
+  if (button) button.classList.add("active");
+  window.scrollTo(0, 0);
+}
+
+document.getElementById("categories").innerHTML =
+  categories.filter(c => c !== "All").map(c => `
+    <div class="panel">
+      <h3>${c}</h3>
+      <button class="primary" onclick="
+        setFilter('${c}');
+        navigate('feed', document.querySelector('nav button'));
+      ">Explore ${c}</button>
+    </div>
+  `).join("");
+
+render();
+</script>
+
+
+
+
+</body></html>
